@@ -1,0 +1,230 @@
+/* ============================
+   GLOBAL TABLE STYLE (Modern)
+============================ */
+.forum-table {
+    width: 100%;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    border-collapse: collapse;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    font-family: "Poppins", sans-serif;
+}
+
+.forum-table th {
+    background: #4f46e5;
+    color: #fff;
+    padding: 14px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #ddd;
+}
+
+.forum-table td {
+    padding: 14px;
+    border-bottom: 1px solid #f1f1f1;
+    vertical-align: middle;
+    font-size: 15px;
+}
+
+.forum-table tbody tr:hover {
+    background: #f5f7ff;
+}
+
+/* ============================
+   TITLE COLUMN (No Underline)
+============================ */
+.forum-table td a {
+    text-decoration: none; /* Remove underline from title column */
+}
+
+.title-column {
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ============================
+   STATUS COLUMN (ACTIVE, LOCKED, DELETED)
+============================ */
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.status-active {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.status-locked {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-deleted {
+    background: #f3f4f6;
+    color: #6b7280;
+}
+
+/* ============================
+   ACTION BUTTONS (EDIT, DELETE)
+============================ */
+.table-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.action-edit {
+    background: #fcd34d;
+}
+
+.action-delete {
+    background: #ef4444;
+    color: #fff;
+}
+
+.action-btn:hover {
+    opacity: 0.85;
+    transform: scale(1.05);
+}
+
+/* ============================
+   FILE ATTACHMENT (THUMBNAIL/ICON)
+============================ */
+.thread-attachment-section {
+    display: flex;
+    align-items: center;
+}
+
+.thread-attachment {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.thread-file-thumb {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.thread-attachment-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: cover;
+}
+
+/* ============================
+   DOWNLOAD / FILE LINK
+============================ */
+.file-link {
+    max-width: 160px;
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #2563eb;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.file-link:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+.forum-table button {
+    background: #ef4444;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+.forum-table button:hover {
+    background: #cc1f1f;
+}
+
+.btn-add-thread {
+    background: #5a67ff;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.btn-add-thread:hover {
+    background: #4348c0;
+}
+
+/* ============================
+   BUTTON ADD THREAD (Header)
+============================ */
+.forum-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.forum-header h2 {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.btn-add-thread {
+    background: #4f46e5;
+    padding: 10px 22px;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.btn-add-thread:hover {
+    background: #4338ca;
+    transform: translateY(-2px);
+}
+
+/* ============================
+   RESPONSIVE DESIGN (Mobile)
+============================ */
+@media (max-width: 576px) {
+    .forum-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .btn-add-thread {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .forum-table td {
+        padding: 10px 12px;
+    }
+}

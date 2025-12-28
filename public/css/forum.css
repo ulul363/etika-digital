@@ -1,0 +1,139 @@
+/* ============================
+   Forum Styles
+============================ */
+
+body {
+    background: #f3f4f6;
+    font-family: "Inter", sans-serif;
+}
+
+.forum-container {
+    max-width: 900px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Header */
+.forum-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.forum-header h2 {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.btn-add-thread {
+    background: #4f46e5;
+    padding: 10px 18px;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.btn-add-thread:hover {
+    background: #4338ca;
+}
+
+/* Table */
+.forum-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.forum-table th {
+    background: #4f46e5;
+    color: white;
+    padding: 12px 15px;
+    text-align: left;
+}
+
+.forum-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.forum-table tbody tr:hover {
+    background: #f9fafb;
+}
+
+/* Status Badge */
+.status-badge {
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.status-active {
+    background: #d1fae5;
+    color: #065f46;
+}
+.status-locked {
+    background: #fee2e2;
+    color: #991b1b;
+}
+.status-deleted {
+    background: #f3f4f6;
+    color: #6b7280;
+}
+
+/* Thread Page */
+.thread-card {
+    background: #f9fafb;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.thread-card h3 {
+    margin-bottom: 10px;
+}
+
+.thread-card .meta {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 15px;
+}
+
+/* Comment Section */
+.comment-form textarea {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    padding: 12px;
+}
+
+.btn-comment {
+    background: #4f46e5;
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-top: 8px;
+    cursor: pointer;
+}
+.btn-comment:hover {
+    background: #4338ca;
+}
+
+.comment-item {
+    background: #fff;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.comment-item .meta {
+    font-size: 13px;
+    color: #6b7280;
+}

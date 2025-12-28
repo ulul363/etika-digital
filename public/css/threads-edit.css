@@ -1,0 +1,59 @@
+.thread-edit .form-container {
+    max-width: 720px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.thread-edit h3 {
+    font-size: 24px;
+    color: #4a4aff;
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.thread-edit .form-group {
+    margin-bottom: 20px;
+}
+
+.thread-edit label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #333;
+}
+
+.thread-edit input,
+.thread-edit textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.thread-edit textarea {
+    resize: vertical;
+}
+
+.thread-edit .btn-submit {
+    width: 100%;
+    background: #5a67ff;
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.thread-edit .btn-submit:hover {
+    background: #4348c0;
+}

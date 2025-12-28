@@ -1,0 +1,216 @@
+/* ================= ROOT ================= */
+.thread-show {
+    --primary: #2563eb;
+    --secondary: #e0e7ff;
+    --bg: #f8fafc;
+    --text: #0f172a;
+    --muted: #64748b;
+
+    min-height: 100vh;
+    background: var(--bg);
+}
+
+/* ================= APP ================= */
+.thread-show .app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ================= MAIN ================= */
+.thread-show .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ================= HEADER ================= */
+.thread-show .app-header {
+    padding: 16px;
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    color: white;
+}
+
+.thread-show .app-header h2 {
+    margin: 6px 0 4px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.thread-show .thread-meta {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+/* ================= ADMIN BADGE ================= */
+.thread-show .admin-badge {
+    display: inline-block;
+    background: #fde68a;
+    color: #92400e;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+/* ================= CHAT AREA ================= */
+.thread-show .chat-area {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* ================= THREAD CARD ================= */
+.thread-show .thread-card {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+    border-left: 5px solid var(--primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ================= ADMIN PANEL ================= */
+.thread-show .admin-panel {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    padding: 16px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+}
+
+.thread-show .admin-panel textarea {
+    width: 100%;
+    resize: none;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #fdba74;
+    margin-bottom: 10px;
+}
+
+.thread-show .btn-report {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* ================= CHAT ================= */
+.thread-show .chat {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.thread-show .chat.reply {
+    margin-left: 48px;
+}
+
+/* ================= AVATAR ================= */
+.thread-show .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+}
+
+/* ================= BUBBLE ================= */
+.thread-show .bubble {
+    background: var(--secondary);
+    padding: 12px 16px;
+    border-radius: 14px;
+    max-width: 70%;
+}
+
+/* ================= META ================= */
+.thread-show .comment-meta {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.thread-show .name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.thread-show .time {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* ================= TEXT ================= */
+.thread-show .bubble p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ================= INPUT ================= */
+.thread-show .chat-input {
+    position: sticky;
+    bottom: 0;
+    background: white;
+    padding: 12px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.thread-show .chat-input form {
+    display: flex;
+    gap: 10px;
+}
+
+.thread-show .chat-input textarea {
+    flex: 1;
+    resize: none;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #cbd5f5;
+}
+
+.thread-show .chat-input button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ================= ALERT ================= */
+.thread-show .alert-danger {
+    background: #fef2f2;
+    color: #dc2626;
+    padding: 16px;
+    border-radius: 12px;
+    margin: 16px;
+    border: 1px solid #fca5a5;
+}
+
+.btn-restore {
+    margin-top: 10px;
+    width: 100%;
+    background: #22c55e;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-restore:hover {
+    background: #16a34a;
+}
+
+.moderation-info {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-bottom: 10px;
+}

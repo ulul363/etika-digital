@@ -1,0 +1,113 @@
+.form-container {
+    max-width: 720px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.form-container h3 {
+    font-size: 24px;
+    color: #4a4aff;
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #5a67ff;
+    box-shadow: 0 0 8px rgba(90, 103, 255, 0.2);
+    outline: none;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.btn-submit {
+    background: #5a67ff;
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.btn-submit:hover {
+    background: #4348c0;
+}
+
+.img-preview {
+    display: block;
+    margin-top: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-width: 180px;
+}
+
+.attachment-link {
+    display: inline-block;
+    margin-top: 8px;
+    color: #4a4aff;
+    font-weight: 500;
+    text-decoration: underline;
+    transition: 0.3s;
+}
+
+.attachment-link:hover {
+    color: #4348c0;
+}
+
+/* Grid dua kolom untuk desktop */
+.grid-2 {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+/* Checkbox spacing */
+.form-check-input {
+    margin-right: 6px;
+}
+
+.form-check-label {
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .grid-2 {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
