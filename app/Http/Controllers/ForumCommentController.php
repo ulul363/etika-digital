@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\NewCommentEvent;
 use App\Models\ForumComment;
 use Illuminate\Http\Request;
 
@@ -9,18 +10,21 @@ class ForumCommentController extends Controller
 {
     public function store(Request $request, $threadId)
     {
-        $request->validate(['message' => 'required|string']);
+        $request->validate([
+            'message' => 'required|string',
+        ]);
 
-        ForumComment::create([
+        $comment = ForumComment::create([
             'thread_id' => $threadId,
             'user_id' => auth()->id(),
             'content' => $request->message,
-            'is_anonymous' => $request->has('is_anonymous'),
+            'is_anonymous' => false, // sesuaikan jika ada checkbox
         ]);
 
-        return redirect()
-            ->route('threads.show', $threadId)
-            ->with('success', 'Komentar berhasil ditambahkan.');
+        // 🔥 Trigger realtime event
+        event(new NewCommentEvent($comment));
+
+        return back();
     }
 
     public function destroy($id)

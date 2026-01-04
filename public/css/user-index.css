@@ -1,0 +1,113 @@
+/* ====== User Management Container ====== */
+.user-management-container {
+    max-width: 1000px; /* Mengatur lebar maksimal */
+    margin: 30px auto; /* Pusatkan konten */
+    padding: 25px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: margin-left 0.3s ease; /* Smooth saat sidebar toggle */
+}
+
+/* ====== Judul ====== */
+.user-management-container h2 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+/* ====== Alert ====== */
+.alert {
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    border-radius: 5px;
+}
+
+/* ====== Tabel ====== */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.table th,
+.table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.table th {
+    background-color: #f4f4f4;
+}
+
+.table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.table .btn {
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Styling tombol aksi */
+.table .btn-info {
+    background-color: #17a2b8;
+    color: white;
+    border: none;
+}
+
+.table .btn-info:hover {
+    background-color: #138496;
+}
+
+.table .btn-warning {
+    background-color: #ffc107;
+    color: white;
+    border: none;
+}
+
+.table .btn-warning:hover {
+    background-color: #e0a800;
+}
+
+.table .btn-danger {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+}
+
+.table .btn-danger:hover {
+    background-color: #c82333;
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 768px) {
+    .user-management-container {
+        margin: 20px 15px;
+        padding: 20px;
+    }
+
+    .table th,
+    .table td {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .table .btn-sm {
+        font-size: 12px;
+        padding: 5px 10px;
+    }
+
+    /* Responsif untuk tabel - mempermudah scroll pada tabel besar */
+    .table-wrapper {
+        overflow-x: auto;
+    }
+}

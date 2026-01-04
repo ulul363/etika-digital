@@ -34,5 +34,4 @@ class ForumThread extends Model
     {
         return $query->where('status', 'active');
     }
-
 }

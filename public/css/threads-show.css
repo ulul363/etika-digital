@@ -1,20 +1,23 @@
 /* ================= ROOT ================= */
 .thread-show {
     --primary: #2563eb;
-    --secondary: #e0e7ff;
+    --secondary: #f3f4f6;
     --bg: #f8fafc;
-    --text: #0f172a;
+    --text: #1f2937;
     --muted: #64748b;
 
+    font-family: "Poppins", sans-serif;
     min-height: 100vh;
     background: var(--bg);
+    color: var(--text);
+    padding: 16px; /* space dari tepi layar */
 }
 
 /* ================= APP ================= */
 .thread-show .app {
-    min-height: 100vh;
     display: flex;
     flex-direction: column;
+    min-height: 100vh;
 }
 
 /* ================= MAIN ================= */
@@ -22,19 +25,32 @@
     flex: 1;
     display: flex;
     flex-direction: column;
+    gap: 30px; /* jarak antar komponen */
+    max-width: 900px; /* maksimal lebar konten */
+    margin: 20px auto; /* center horizontal + space atas/bawah */
+    padding: 0 16px; /* space kiri-kanan */
+    transition: margin-left 0.3s ease;
+}
+
+/* ================= THREAD CONTENT ================= */
+.thread-show .thread-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px; /* jarak antar header, card, admin panel, komentar */
 }
 
 /* ================= HEADER ================= */
 .thread-show .app-header {
-    padding: 16px;
-    background: linear-gradient(135deg, #2563eb, #1e40af);
+    padding: 20px;
+    background: linear-gradient(135deg, var(--primary), #1e40af);
     color: white;
+    border-radius: 12px;
 }
 
 .thread-show .app-header h2 {
-    margin: 6px 0 4px;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 600;
+    margin: 0 0 8px;
 }
 
 .thread-show .thread-meta {
@@ -42,7 +58,6 @@
     opacity: 0.9;
 }
 
-/* ================= ADMIN BADGE ================= */
 .thread-show .admin-badge {
     display: inline-block;
     background: #fde68a;
@@ -51,21 +66,14 @@
     font-weight: 600;
     padding: 4px 10px;
     border-radius: 999px;
-}
-
-/* ================= CHAT AREA ================= */
-.thread-show .chat-area {
-    flex: 1;
-    padding: 20px;
-    overflow-y: auto;
+    margin-bottom: 8px;
 }
 
 /* ================= THREAD CARD ================= */
 .thread-show .thread-card {
     background: white;
-    padding: 20px;
+    padding: 24px;
     border-radius: 14px;
-    margin-bottom: 24px;
     border-left: 5px solid var(--primary);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
@@ -74,66 +82,112 @@
 .thread-show .admin-panel {
     background: #fff7ed;
     border: 1px solid #fed7aa;
-    padding: 16px;
+    padding: 20px;
     border-radius: 14px;
-    margin-bottom: 24px;
+}
+
+.thread-show .admin-panel h4 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 600;
 }
 
 .thread-show .admin-panel textarea {
     width: 100%;
-    resize: none;
-    padding: 10px;
+    padding: 14px;
     border-radius: 10px;
     border: 1px solid #fdba74;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
+    resize: vertical;
+    font-size: 14px;
+}
+
+.thread-show .btn-report,
+.thread-show .btn-restore {
+    padding: 12px 18px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    border: none;
+    transition: 0.2s;
 }
 
 .thread-show .btn-report {
     background: #dc2626;
     color: white;
-    border: none;
-    padding: 10px 14px;
+}
+
+.thread-show .btn-report:hover {
+    background: #b91c1c;
+}
+
+.thread-show .btn-restore {
+    background: #22c55e;
+    color: white;
+}
+
+.thread-show .btn-restore:hover {
+    background: #16a34a;
+}
+
+.thread-show .moderation-info {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    padding: 12px;
     border-radius: 10px;
-    cursor: pointer;
+    font-size: 13px;
+}
+
+/* ================= CHAT AREA ================= */
+.thread-show .chat-area {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
 /* ================= CHAT ================= */
 .thread-show .chat {
     display: flex;
-    gap: 12px;
-    margin-bottom: 16px;
+    align-items: flex-start;
+    gap: 16px;
 }
 
 .thread-show .chat.reply {
-    margin-left: 48px;
+    margin-left: 40px;
 }
 
 /* ================= AVATAR ================= */
 .thread-show .avatar {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
+    object-fit: cover;
 }
 
 /* ================= BUBBLE ================= */
 .thread-show .bubble {
     background: var(--secondary);
-    padding: 12px 16px;
+    padding: 14px 18px;
     border-radius: 14px;
     max-width: 70%;
 }
 
-/* ================= META ================= */
+.thread-show .bubble p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ================= COMMENT META ================= */
 .thread-show .comment-meta {
     display: flex;
-    gap: 8px;
-    margin-bottom: 6px;
+    gap: 10px;
+    margin-bottom: 8px;
 }
 
 .thread-show .name {
     font-size: 13px;
     font-weight: 600;
-    color: var(--text);
 }
 
 .thread-show .time {
@@ -141,43 +195,57 @@
     color: var(--muted);
 }
 
-/* ================= TEXT ================= */
-.thread-show .bubble p {
-    margin: 0;
+/* ================= COMMENT REPORT ================= */
+.thread-show .comment-report-form button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
     font-size: 14px;
-    line-height: 1.6;
+    color: #ef4444;
+    margin-left: 8px;
 }
 
-/* ================= INPUT ================= */
+.thread-show .comment-report-form button:hover {
+    color: #cc1f1f;
+}
+
+/* ================= COMMENT INPUT ================= */
 .thread-show .chat-input {
     position: sticky;
     bottom: 0;
     background: white;
-    padding: 12px;
+    padding: 16px;
     border-top: 1px solid #e5e7eb;
+    z-index: 10;
 }
 
 .thread-show .chat-input form {
     display: flex;
-    gap: 10px;
+    gap: 12px;
 }
 
 .thread-show .chat-input textarea {
     flex: 1;
-    resize: none;
-    padding: 12px;
+    padding: 14px;
     border-radius: 12px;
     border: 1px solid #cbd5f5;
+    resize: vertical;
+    font-size: 14px;
 }
 
 .thread-show .chat-input button {
     background: var(--primary);
     color: white;
     border: none;
-    padding: 0 20px;
+    padding: 0 24px;
     border-radius: 12px;
     font-weight: 600;
     cursor: pointer;
+    transition: 0.2s;
+}
+
+.thread-show .chat-input button:hover {
+    background: #1e40af;
 }
 
 /* ================= ALERT ================= */
@@ -186,31 +254,36 @@
     color: #dc2626;
     padding: 16px;
     border-radius: 12px;
-    margin: 16px;
+    margin: 16px 0;
     border: 1px solid #fca5a5;
-}
-
-.btn-restore {
-    margin-top: 10px;
-    width: 100%;
-    background: #22c55e;
-    color: white;
-    border: none;
-    padding: 10px;
-    border-radius: 10px;
     font-weight: 600;
-    cursor: pointer;
+    text-align: center;
 }
 
-.btn-restore:hover {
-    background: #16a34a;
+/* ================= EMPTY STATE ================= */
+.thread-show .empty-state {
+    text-align: center;
+    color: var(--muted);
+    font-style: italic;
+    margin: 20px 0;
 }
 
-.moderation-info {
-    background: #fff7ed;
-    border: 1px solid #fed7aa;
-    padding: 12px;
-    border-radius: 10px;
-    font-size: 13px;
-    margin-bottom: 10px;
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .thread-show .main {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .thread-show .chat.reply {
+        margin-left: 20px;
+    }
+
+    .thread-show .chat-input form {
+        flex-direction: column;
+    }
+
+    .thread-show .chat-input button {
+        width: 100%;
+    }
 }

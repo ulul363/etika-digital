@@ -16,16 +16,18 @@ class UserSeeder extends Seeder
             'email' => 'admin@example.com',
             'password' => Hash::make('password123'),
             'role' => 'admin',
-            'status' => 'active',
+            'is_active' => 1,
+            'last_login_at' => now(),  // Menggunakan is_active yang boolean
         ]);
 
-        // konsultan
+        // Konsultan
         User::create([
-            'name' => 'konsultan Etika',
+            'name' => 'Konsultan Etika',
             'email' => 'konsultan@example.com',
             'password' => Hash::make('password123'),
             'role' => 'konsultan',
-            'status' => 'active',
+            'is_active' => 1,
+            'last_login_at' => now(),  // Menggunakan is_active yang boolean
         ]);
 
         // USER BIASA
@@ -34,7 +36,8 @@ class UserSeeder extends Seeder
             'email' => 'user@example.com',
             'password' => Hash::make('password123'),
             'role' => 'user',
-            'status' => 'active',
+            'is_active' => 1, 
+            'last_login_at' => now(), // Menggunakan is_active yang boolean
         ]);
 
         User::create([
@@ -42,7 +45,8 @@ class UserSeeder extends Seeder
             'email' => 'ulul@example.com',
             'password' => Hash::make('password123'),
             'role' => 'user',
-            'status' => 'active',
+            'is_active' => 1, 
+            'last_login_at' => now(), // Menggunakan is_active yang boolean
         ]);
     }
 }

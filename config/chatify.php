@@ -22,15 +22,15 @@ return [
     |-------------------------------------
     */
     'routes' => [
-        'custom' => env('CHATIFY_CUSTOM_ROUTES', false),
+        // 'custom' => env('CHATIFY_CUSTOM_ROUTES', false),
+        'custom' => false,
         'prefix' => env('CHATIFY_ROUTES_PREFIX', 'chatify'),
-        'middleware' => env('CHATIFY_ROUTES_MIDDLEWARE', ['web', 'auth', 'chatify.role']),
-        // 'namespace' => env('CHATIFY_ROUTES_NAMESPACE', 'Chatify\Http\Controllers'),
-        'namespace' => 'App\Http\Controllers\Chatify',
+        'middleware' => env('CHATIFY_ROUTES_MIDDLEWARE', ['web', 'auth']),
+        'namespace' => env('CHATIFY_ROUTES_NAMESPACE', 'Chatify\Http\Controllers'),
     ],
     'api_routes' => [
         'prefix' => env('CHATIFY_API_ROUTES_PREFIX', 'chatify/api'),
-        'middleware' => env('CHATIFY_API_ROUTES_MIDDLEWARE', ['web', 'auth']),
+        'middleware' => env('CHATIFY_API_ROUTES_MIDDLEWARE', ['api']),
         'namespace' => env('CHATIFY_API_ROUTES_NAMESPACE', 'Chatify\Http\Controllers\Api'),
     ],
 
@@ -54,8 +54,6 @@ return [
         ],
     ],
 
-    'allowed_users' => ['user', 'konsultan'],
-
     /*
     |-------------------------------------
     | User Avatar
@@ -64,6 +62,10 @@ return [
     'user_avatar' => [
         'folder' => 'users-avatar',
         'default' => 'avatar.png',
+    ],
+
+    'fetch' => [
+        'users' => \App\Models\User::class, // model User
     ],
 
     /*

@@ -1,199 +1,280 @@
-/* ====== Global ====== */
+/* ====== Global Styles ====== */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "Inter", sans-serif;
+    font-family: "Arial", sans-serif;
 }
 
 body {
-    background: #f5f7fb;
-}
-
-/* ====== Layout Wrapper ====== */
-.wrapper {
-    display: flex;
-    min-height: 100vh;
-}
-
-/* ====== Sidebar ====== */
-.sidebar {
-    width: 250px;
-    background: linear-gradient(180deg, #2d2f48, #1f2133);
-    color: white;
-    padding: 25px 20px;
-    box-shadow: 4px 0 12px rgba(0, 0, 0, 0.1);
-    position: sticky;
-    top: 0;
-    height: 100vh;
-}
-
-.sidebar-header h3 {
-    text-align: center;
-    margin-bottom: 40px;
-    font-weight: 600;
-    font-size: 22px;
-}
-
-.sidebar-menu {
-    list-style: none;
-}
-
-.sidebar-menu li {
-    margin: 10px 0;
-}
-
-.sidebar-menu a {
-    color: #e0e0e0;
-    text-decoration: none;
-    padding: 12px 16px;
-    display: block;
-    border-radius: 10px;
-    font-size: 15px;
-    transition: 0.25s ease-in-out;
-}
-
-.sidebar-menu a.active {
-    background: #4a4aff;
-    color: #ffffff !important;
-    font-weight: 600;
-}
-
-.sidebar-menu a:hover {
-    background: rgba(255, 255, 255, 0.12);
-    color: #ffffff;
-    transform: translateX(4px);
-}
-
-.menu-title {
-    margin-top: 25px;
-    margin-bottom: 8px;
-    font-size: 12px;
-    color: #b0b0c2;
-    letter-spacing: 1px;
-    font-weight: 600;
-}
-
-/* ====== Main Content ====== */
-.main-content {
-    flex: 1;
-    padding: 25px 30px;
-}
-
-/* ====== Topbar ====== */
-.topbar {
-    background: white;
-    padding: 18px 25px;
-    margin-bottom: 28px;
-    border-radius: 14px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.topbar h2 {
-    font-size: 20px;
-    font-weight: 600;
+    background-color: #f3f4f6; /* Background terang untuk seluruh halaman */
     color: #333;
+    font-size: 16px;
 }
 
-.topbar-right {
+/* ====== Dashboard Container ====== */
+.dashboard-container {
+    padding: 30px;
+    margin-left: 250px;
+    transition:
+        margin-left 0.3s ease,
+        padding-left 0.3s ease;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 18px;
+    gap: 40px; /* Jarak antar elemen utama */
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Jika sidebar di-minimize */
+.sidebar.minimized ~ .dashboard-container {
+    margin-left: 80px;
+    padding-left: 20px;
+}
+
+/* ====== Welcome Card ====== */
+.dashboard-card.welcome {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 800px;
+    margin: 20px 0;
+    font-size: 18px;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+    position: relative;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.dashboard-card.welcome:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Header bagian Selamat Datang */
+.welcome-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
 }
 
 .username {
-    font-weight: 500;
-    color: #333;
+    font-size: 24px;
+    font-weight: 700;
+    color: #6366f1; /* Warna biru untuk nama pengguna */
 }
 
-.logout-btn {
-    background: #ff4d4f;
-    border: none;
-    padding: 8px 14px;
-    color: white;
-    border-radius: 8px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: 0.25s;
+.user-role {
+    font-size: 16px;
+    color: #6b7280; /* Warna abu-abu untuk role */
 }
 
-.logout-btn:hover {
-    background: #e04445;
-}
-
-/* ====== Dashboard Cards ====== */
-.dashboard-card {
-    background: white;
-    padding: 28px;
-    border-radius: 14px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
-    transition: 0.25s;
-}
-
-.dashboard-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
-}
-
-.dashboard-card h3 {
-    font-weight: 600;
-    margin-bottom: 10px;
-}
-
-.badge-role {
-    background: #6366f1;
-    padding: 4px 10px;
-    border-radius: 8px;
-    color: white;
-    font-size: 13px;
-    font-weight: 500;
-}
-
-/* ====== Grid Menu (Jika Dipakai Nanti) ====== */
-.dashboard-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 20px;
-}
-
-.dashboard-menu-box {
-    background: white;
-    padding: 25px;
-    border-radius: 14px;
-    text-align: center;
-    font-weight: 600;
-    color: #333;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-    text-decoration: none;
-    transition: 0.25s ease-in-out;
-}
-
-.dashboard-menu-box:hover {
-    transform: translateY(-4px);
-    background: #f1f1f9;
-}
-
-.table-action-form {
-    display: inline-block;
-    margin: 0;
-    padding: 0;
-}
-
-.table-actions {
+/* Footer bagian Terakhir Login */
+.welcome-footer {
+    font-size: 14px;
+    color: #4b5563; /* Warna abu-abu gelap */
     display: flex;
+    justify-content: center;
     gap: 8px;
     align-items: center;
 }
 
-.table-actions form {
-    display: inline-block;
+.welcome-footer i {
+    font-size: 18px;
+    color: #6366f1; /* Warna biru untuk ikon */
 }
 
-/* ====== Smooth Scroll ====== */
-html {
-    scroll-behavior: smooth;
+.login-time {
+    font-weight: 500;
+}
+
+/* ====== Grid Statistik ====== */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px; /* Mengurangi jarak antar card statistik */
+    margin-top: 30px;
+    width: 100%;
+    justify-items: stretch; /* Memastikan grid tidak terlalu renggang */
+}
+
+/* Statistik Cards */
+.dashboard-card.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    padding: 20px 15px;
+    border-radius: 12px; /* Sudut lebih melengkung */
+    position: relative;
+    max-width: 100%; /* Maksimal lebar sesuai dengan grid */
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+    min-height: 160px; /* Tinggi minimum agar lebih konsisten */
+}
+
+/* Efek Hover pada Statistik Cards */
+.dashboard-card.stat:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Icon Statistik */
+.stat-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+/* Warna Card Statistik */
+.dashboard-card.stat.pending {
+    background: #f59e0b;
+}
+.dashboard-card.stat.done {
+    background: #10b981;
+}
+.dashboard-card.stat.threads {
+    background: #3b82f6;
+}
+.dashboard-card.stat.contacts {
+    background: #6366f1;
+}
+
+.dashboard-card.stat.users {
+    background: #8b5cf6; /* ungu cerah agar beda dengan pending/done/threads */
+}
+
+/* Optional: efek hover tetap sama */
+.dashboard-card.stat.users:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* ====== Recent Activity ====== */
+.dashboard-card.recent {
+    max-height: 350px;
+    overflow-y: auto;
+    width: 100%;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.dashboard-card.recent:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-card.recent ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.dashboard-card.recent li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    color: #555;
+}
+
+.dashboard-card.recent li:last-child {
+    border-bottom: none;
+}
+
+/* Scrollbar Styling */
+.dashboard-card.recent::-webkit-scrollbar {
+    width: 6px;
+}
+
+.dashboard-card.recent::-webkit-scrollbar-thumb {
+    background-color: rgba(99, 102, 241, 0.6);
+    border-radius: 10px;
+}
+
+/* ====== Button Logout ====== */
+.logout-btn {
+    background: #6366f1;
+    color: white;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+    margin-top: 30px;
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    align-self: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.logout-btn:hover {
+    background: #4f46e5;
+    transform: translateY(-2px); /* Efek hover */
+}
+
+/* ====== Responsive Styling ====== */
+@media (max-width: 1024px) {
+    .dashboard-container {
+        margin-left: 0;
+        padding-left: 20px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+
+    .dashboard-card {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .logout-btn {
+        max-width: 150px;
+    }
+
+    .dashboard-card.welcome {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .dashboard-card.welcome {
+        padding: 20px;
+    }
+
+    .dashboard-card.recent {
+        max-height: 250px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-card.stat {
+        max-width: 100%;
+    }
 }

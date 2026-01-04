@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class UserController extends Controller
@@ -60,5 +61,15 @@ class UserController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+
+    public function updateStatus(User $user)
+    {
+        // Toggle status aktif/nonaktif
+        $user->is_active = !$user->is_active;  // Jika sebelumnya aktif (1), jadi nonaktif (0), dan sebaliknya
+        $user->save();
+
+        // Redirect ke halaman daftar user dengan pesan sukses
+        return redirect()->route('admin.users.index')->with('success', 'Status user berhasil diubah!');
     }
 }

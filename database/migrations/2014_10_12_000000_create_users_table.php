@@ -17,8 +17,9 @@ return new class extends Migration {
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->string('role')->default('user'); // admin, user, konsultan
-            $table->string('status')->default('active');
+            $table->boolean('is_active')->default(1); // Menggunakan is_active (1 = aktif, 0 = nonaktif)
             $table->string('avatar')->nullable();
+            $table->timestamp('last_login_at')->nullable(); // Jangan gunakan ->after() di sini
             $table->rememberToken();
             $table->timestamps();
         });

@@ -9,8 +9,12 @@ return new class extends Migration {
     {
         Schema::create('consultations', function (Blueprint $table) {
             $table->id();
-            $table->string('title'); // contoh kolom
-            $table->enum('status', ['pending', 'answered'])->default('pending');
+            $table->unsignedBigInteger('user_id');      // user yang bertanya
+            $table->unsignedBigInteger('konsultan_id')->nullable(); // konsultan/ahli
+            $table->string('title');                    // judul pertanyaan
+            $table->text('question');                   // pertanyaan user
+            $table->text('answer')->nullable();         // jawaban expert
+            $table->enum('status', ['pending', 'done'])->default('pending'); // status
             $table->timestamps();
         });
     }

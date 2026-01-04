@@ -15,7 +15,7 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
-        'status',
+        'is_active',  // Disarankan menggunakan is_active, jika status adalah aktif/non-aktif
     ];
 
     // Helper untuk role
@@ -44,4 +44,26 @@ class User extends Authenticatable
         return $this->role;
     }
 
+    public function consultations()
+    {
+        return $this->hasMany(\App\Models\Consultation::class);
+    }
+
+    public function forumThreads()
+    {
+        return $this->hasMany(ForumThread::class);
+    }
+
+    // Opsional: jika pakai kontak di Chatify
+    public function contacts()
+    {
+        return $this->hasManyThrough(
+            \App\Models\User::class,
+            \App\Models\ChMessage::class,
+            'from_id',
+            'id',
+            'id',
+            'to_id'
+        );
+    }
 }

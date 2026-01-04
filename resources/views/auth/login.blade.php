@@ -15,28 +15,38 @@
             <h2 class="title">Selamat Datang</h2>
             <p class="subtitle">Silakan login untuk melanjutkan</p>
 
+            <!-- Pesan Sukses -->
             @if (session('success'))
                 <div class="alert success">{{ session('success') }}</div>
             @endif
 
+            <!-- Pesan Error -->
             @if ($errors->any())
-                <div class="alert error">{{ $errors->first() }}</div>
+                <div class="alert error">
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
             @endif
 
+            <!-- Form Login -->
             <form action="{{ route('login') }}" method="POST">
                 @csrf
 
                 <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" name="email" value="{{ old('email') }}">
+                    <label for="email">Email</label>
+                    <input type="email" name="email" id="email" value="{{ old('email') }}" required
+                        class="form-control">
                 </div>
 
                 <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" name="password">
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password" required class="form-control">
                 </div>
 
-                <button class="btn">Login</button>
+                <button type="submit" class="btn">Login</button>
 
                 <p class="switch-auth">
                     Belum punya akun? <a href="{{ route('register') }}">Daftar</a>

@@ -1,59 +1,117 @@
+/* Container utama */
 .thread-create .form-container {
-    max-width: 720px;
-    margin: 30px auto;
-    background: #fff;
-    padding: 30px;
-    border-radius: 14px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    max-width: 700px;
+    margin: 40px auto;
+    background: #f9f9ff;
+    padding: 35px 30px;
+    border-radius: 16px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    transition: transform 0.3s ease;
 }
 
+.thread-create .form-container:hover {
+    transform: translateY(-3px);
+}
+
+/* Judul halaman */
 .thread-create h3 {
-    font-size: 24px;
+    font-size: 26px;
     color: #4a4aff;
     text-align: center;
-    font-weight: 600;
-    margin-bottom: 25px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    letter-spacing: 0.5px;
 }
 
+/* Form group */
 .thread-create .form-group {
-    margin-bottom: 20px;
+    margin-bottom: 22px;
 }
 
+/* Label */
 .thread-create label {
     display: block;
-    margin-bottom: 6px;
-    font-weight: 500;
+    margin-bottom: 8px;
+    font-weight: 600;
     color: #333;
+    font-size: 15px;
 }
 
+/* Input dan textarea */
 .thread-create input,
 .thread-create textarea {
     width: 100%;
-    padding: 12px 14px;
-    border: 1px solid #d1d5db;
-    border-radius: 10px;
-    font-size: 14px;
+    padding: 14px 16px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    outline: none;
+    background-color: #fff;
 }
 
+.thread-create input:focus,
+.thread-create textarea:focus {
+    border-color: #4a4aff;
+    box-shadow: 0 0 6px rgba(74, 74, 255, 0.3);
+}
+
+/* Textarea resize */
 .thread-create textarea {
     resize: vertical;
 }
 
+/* Checkbox */
+.thread-create .form-check {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.thread-create .form-check input[type="checkbox"] {
+    margin-right: 10px;
+    width: 18px;
+    height: 18px;
+}
+
+/* Tombol submit */
 .thread-create .btn-submit {
     width: 100%;
     background: #5a67ff;
     color: #fff;
-    padding: 14px 22px;
-    border-radius: 10px;
+    padding: 14px;
+    border-radius: 12px;
     font-weight: 600;
-    font-size: 15px;
+    font-size: 16px;
     border: none;
     cursor: pointer;
-    transition: 0.3s;
-    margin-top: 10px;
+    transition: all 0.3s ease;
 }
 
 .thread-create .btn-submit:hover {
     background: #4348c0;
+    transform: translateY(-2px);
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 768px) {
+    .thread-create .form-container {
+        padding: 25px 20px;
+    }
+
+    .thread-create h3 {
+        font-size: 22px;
+    }
+
+    .thread-create input,
+    .thread-create textarea {
+        font-size: 14px;
+        padding: 12px 14px;
+    }
+
+    .thread-create .btn-submit {
+        font-size: 15px;
+        padding: 12px;
+    }
 }

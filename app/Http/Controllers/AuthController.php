@@ -9,9 +9,7 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    // ==============================
-    // LOGIN PAGE
-    // ==============================
+
     public function loginPage()
     {
         return view('auth.login');
@@ -27,6 +25,20 @@ class AuthController extends Controller
         $credentials = $request->only('email', 'password');
 
         if (Auth::attempt($credentials)) {
+            $user = Auth::user();
+
+            // Cek apakah user dalam status aktif
+            if ($user->is_active == 0) {
+                // Jika user nonaktif, logout dan beri pesan error
+                Auth::logout();
+                return back()->withErrors([
+                    'email' => 'Akun Anda telah dinonaktifkan. Silakan hubungi admin.',
+                ]);
+            }
+
+            // Update last login time setelah login berhasil
+            $user->last_login_at = now();
+            $user->save();
 
             $request->session()->regenerate();
 
@@ -39,9 +51,6 @@ class AuthController extends Controller
         ])->withInput();
     }
 
-    // ==============================
-    // REGISTER PAGE
-    // ==============================
     public function registerPage()
     {
         return view('auth.register');

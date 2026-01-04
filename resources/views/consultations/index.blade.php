@@ -26,16 +26,42 @@
                         </td>
                         <td>{{ $consultation->created_at->format('d M Y') }}</td>
                         <td>
-                            <a href="{{ route('consultations.show', $consultation->id) }}">👁</a>
-                            <a href="{{ url('chatify') }}?consultation_id={{ $consultation->id }}" class="btn-chat">
-                                💬 Chat
-                            </a>
+                            <!-- Lihat Detail Konsultasi -->
+                            <a href="{{ route('consultations.show', $consultation->id) }}" class="btn btn-sm btn-info">👁
+                                Lihat</a>
+
+                            <!-- Link ke Chat Konsultasi -->
+                            <a href="{{ url('chatify') }}?consultation_id={{ $consultation->id }}"
+                                class="btn btn-sm btn-primary">💬 Chat</a>
+
+                            <!-- Aksi untuk Konsultan: Ambil Konsultasi jika status pending -->
+                            @if($consultation->status === 'pending' && $consultation->konsultan_id === null)
+                                <form action="{{ route('consultation.take', $consultation->id) }}" method="POST"
+                                    style="display:inline;">
+                                    @csrf
+                                    <button type="submit" class="btn btn-sm btn-success">Ambil Konsultasi</button>
+                                </form>
+                            @elseif($consultation->status === 'pending' && $consultation->konsultan_id === auth()->id())
+                                <!-- Form untuk konsultan memberi jawaban jika status pending dan sudah diambil -->
+                                <form action="{{ route('consultation.answer', $consultation->id) }}" method="POST"
+                                    style="display:inline;">
+                                    @csrf
+                                    <input type="text" name="answer" placeholder="Jawaban..." required>
+                                    <button type="submit" class="btn btn-sm btn-success">Kirim Jawaban</button>
+                                </form>
+                            @endif
+
+                            <!-- Menampilkan status 'Selesai' jika konsultasi sudah selesai -->
+                            @if($consultation->status === 'done')
+                                <span class="badge bg-success">Selesai</span>
+                            @endif
                         </td>
                     </tr>
                 @endforeach
             </tbody>
         </table>
 
+        <!-- Pagination -->
         {{ $data->links() }}
     </div>
 @endsection

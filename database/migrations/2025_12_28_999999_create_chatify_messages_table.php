@@ -17,15 +17,9 @@ class CreateChatifyMessagesTable extends Migration
             $table->uuid('id')->primary();
             $table->bigInteger('from_id');
             $table->bigInteger('to_id');
-            $table->string('body', 5000)->nullable();
+            $table->string('body',5000)->nullable();
             $table->string('attachment')->nullable();
             $table->boolean('seen')->default(false);
-            $table->unsignedBigInteger('consultation_id')->nullable()->index();
-
-            $table->foreign('consultation_id')
-                ->references('id')
-                ->on('consultations')
-                ->cascadeOnDelete();
             $table->timestamps();
         });
     }

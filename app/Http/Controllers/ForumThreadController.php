@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\ForumThread;
 use App\Models\Report;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreThreadRequest;
+use App\Services\ForumThreadService;
 
 class ForumThreadController extends Controller
 {
@@ -47,24 +49,12 @@ class ForumThreadController extends Controller
     /* ======================
      | STORE THREAD
      ====================== */
-    public function store(Request $request)
+    public function store(StoreThreadRequest $request, ForumThreadService $service)
     {
-        $request->validate([
-            'title' => 'required|string|max:255',
-            'content' => 'required|string',
-        ]);
+        $service->create($request->validated(), auth()->id());
 
-        ForumThread::create([
-            'user_id' => auth()->id(),
-            'title' => $request->title,
-            'content' => $request->content,
-            'is_anonymous' => $request->has('is_anonymous'),
-            'status' => 'active',
-        ]);
-
-        return redirect()
-            ->route('threads.index')
-            ->with('success', 'Diskusi berhasil dibuat.');
+        return redirect()->route('threads.index')
+            ->with('success', 'Thread berhasil dibuat');
     }
 
     /* ======================

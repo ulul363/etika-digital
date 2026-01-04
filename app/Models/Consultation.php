@@ -8,7 +8,7 @@ class Consultation extends Model
 {
     protected $fillable = [
         'user_id',
-        'expert_id',
+        'konsultan_id',
         'question',
         'answer',
         'status'
@@ -22,6 +22,6 @@ class Consultation extends Model
 
     public function expert()
     {
-        return $this->belongsTo(User::class, 'expert_id');
+        return $this->belongsTo(User::class, 'konsultan_id');
     }
 }
