@@ -1,15 +1,16 @@
 @extends('layouts.app')
 
-    <link rel="stylesheet" href="{{ asset('css/articles.css') }}">
+<link rel="stylesheet" href="{{ asset('css/articles.css') }}">
 
 @section('content')
     <div class="article-management-container">
-        <div class="page-header">
-            <h3>Daftar Artikel</h3>
-            <a href="{{ route('articles.create') }}" class="btn-add-article">➕ Tambah Artikel</a>
-        </div>
+    <div class="page-header">
+        <h3>Daftar Artikel</h3>
+        <a href="{{ route('articles.create') }}" class="btn-add-article">➕ Tambah Artikel</a>
+    </div>
 
-        <table class="table article-table">
+    <div class="table-wrapper"> <!-- wrapper tambahan -->
+        <table id="articles-table" class="table">
             <thead>
                 <tr>
                     <th>Judul</th>
@@ -26,74 +27,57 @@
             </thead>
             <tbody>
                 @foreach($articles as $article)
-                    <tr>
-                        <td class="title-column">{{ $article->title }}</td>
-                        <td>{{ $article->category ?? '-' }}</td>
-                        <td class="description-column">{!! strip_tags($article->content) !!}</td>
-                        <td>{{ $article->author->name }}</td>
-                        <td>{{ $article->created_at->format('d-m-Y') }}</td>
-                        <td>
-                            <span class="badge {{ $article->status == 'active' ? 'badge-active' : 'badge-inactive' }}">
-                                {{ ucfirst($article->status) }}
-                            </span>
-                        </td>
-                        <td>{!! $article->is_featured ? '<span class="featured-star">⭐</span>' : '-' !!}</td>
-                        <td>
-                            @if($article->thumbnail)
-                                <img src="{{ asset('storage/' . $article->thumbnail) }}" class="article-thumb">
-                            @else
-                                -
-                            @endif
-                        </td>
-                        <td>
-                            @if($article->attachment)
-                                <a href="{{ asset('storage/' . $article->attachment) }}" class="file-link" target="_blank">
-                                    {{ basename($article->attachment) }}
-                                </a>
-                            @else
-                                -
-                            @endif
-                        </td>
-                        <td class="table-actions">
-                            <!-- Edit -->
-                            <a href="{{ route('articles.edit', $article) }}" class="action-btn action-edit"
-                                title="Edit Artikel">✏️</a>
+                <tr>
+                    <td class="title-column">{{ $article->title }}</td>
+                    <td>{{ $article->category ?? '-' }}</td>
+                    <td class="description-column" title="{{ strip_tags($article->content) }}">
+                        {{ Str::limit(strip_tags($article->content), 50, '...') }}
+                    </td>
 
-                            <!-- Toggle Status -->
-                            <form action="{{ route('articles.toggleStatus', $article) }}" method="POST">
-                                @csrf
-                                @method('PATCH')
-                                <button type="submit"
-                                    class="action-btn {{ $article->status == 'active' ? 'action-disable' : 'action-enable' }}"
-                                    title="{{ $article->status == 'active' ? 'Nonaktifkan' : 'Aktifkan' }}">
-                                    {{ $article->status == 'active' ? '🚫' : '✅' }}
-                                </button>
-                            </form>
-
-                            <!-- Toggle Featured -->
-                            <form action="{{ route('articles.toggleFeatured', $article) }}" method="POST">
-                                @csrf
-                                @method('PATCH')
-                                <button type="submit"
-                                    class="action-btn {{ $article->is_featured ? 'action-unfeature' : 'action-feature' }}"
-                                    title="{{ $article->is_featured ? 'Hapus Featured' : 'Sematkan Featured' }}">
-                                    ⭐
-                                </button>
-                            </form>
-
-                            <!-- Delete -->
-                            <form action="{{ route('articles.destroy', $article) }}" method="POST"
-                                onsubmit="return confirm('Hapus artikel ini?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="action-btn action-delete" title="Hapus">🗑️</button>
-                            </form>
-                        </td>
-                    </tr>
+                    <td>{{ $article->author->name }}</td>
+                    <td>{{ $article->created_at->format('d-m-Y') }}</td>
+                    <td>
+                        <span class="status-badge {{ $article->status == 'active' ? 'status-active' : 'status-locked' }}">
+                            {{ ucfirst($article->status) }}
+                        </span>
+                    </td>
+                    <td>{!! $article->is_featured ? '<span>⭐</span>' : '-' !!}</td>
+                    <td>
+                        @if($article->thumbnail)
+                            <img src="{{ asset('storage/' . $article->thumbnail) }}" class="article-thumb">
+                        @else
+                            -
+                        @endif
+                    </td>
+                    <td>
+                        @if($article->attachment)
+                            <a href="{{ asset('storage/' . $article->attachment) }}" target="_blank">
+                                {{ basename($article->attachment) }}
+                            </a>
+                        @else
+                            -
+                        @endif
+                    </td>
+                    <td class="table-actions">
+                        <a href="{{ route('articles.edit', $article) }}" class="btn btn-warning" title="Edit">✏️</a>
+                        <form action="{{ route('articles.toggleStatus', $article) }}" method="POST" style="display:inline">
+                            @csrf @method('PATCH')
+                            <button type="submit" class="btn btn-info" title="Toggle Status">
+                                {{ $article->status == 'active' ? '🚫' : '✅' }}
+                            </button>
+                        </form>
+                        <form action="{{ route('articles.destroy', $article) }}" method="POST" style="display:inline">
+                            @csrf @method('DELETE')
+                            <button type="submit" class="btn btn-danger" title="Hapus">🗑️</button>
+                        </form>
+                    </td>
+                </tr>
                 @endforeach
             </tbody>
         </table>
-
-        {{ $articles->links() }}
     </div>
+
+    {{ $articles->links() }}
+</div>
+
 @endsection

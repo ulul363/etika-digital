@@ -19,11 +19,7 @@ class DashboardController extends Controller
         };
     }
 
-    /**
-     * =========================
-     * ADMIN DASHBOARD
-     * =========================
-     */
+    // ---------------- Admin Dashboard ----------------
     protected function adminDashboard()
     {
         $stats = [
@@ -40,24 +36,28 @@ class DashboardController extends Controller
         return view('dashboard', compact('stats', 'recentActivities'));
     }
 
-    /**
-     * =========================
-     * KONSULTAN DASHBOARD
-     * =========================
-     */
+    // ---------------- Konsultan Dashboard ----------------
     protected function konsultanDashboard($user)
     {
         $stats = [
-            'consultations_pending' => Consultation::where('konsultan_id', $user->id)
+            // Pending = belum diambil + yang sudah diambil konsultan ini
+            'consultations_pending' => Consultation::where(function ($q) use ($user) {
+                $q->where('konsultan_id', $user->id)
+                    ->orWhereNull('konsultan_id');
+            })
                 ->where('status', 'pending')
                 ->count(),
 
+            // Done = hanya yang dia selesaikan
             'consultations_done' => Consultation::where('konsultan_id', $user->id)
                 ->where('status', 'done')
                 ->count(),
         ];
 
-        $recentActivities = Consultation::where('konsultan_id', $user->id)
+        $recentActivities = Consultation::where(function ($q) use ($user) {
+            $q->where('konsultan_id', $user->id)
+                ->orWhereNull('konsultan_id');
+        })
             ->latest()
             ->take(5)
             ->get();
@@ -65,11 +65,7 @@ class DashboardController extends Controller
         return view('dashboard', compact('stats', 'recentActivities'));
     }
 
-    /**
-     * =========================
-     * USER DASHBOARD
-     * =========================
-     */
+    // ---------------- User Dashboard ----------------
     protected function userDashboard($user)
     {
         $stats = [

@@ -17,6 +17,10 @@ class ForumThreadController extends Controller
     {
         $threads = ForumThread::with('user')
             ->withCount('comments')
+            ->where(function ($q) {
+                $q->where('status', 'active') // thread publik aktif
+                    ->orWhere('user_id', auth()->id()); // thread milik user tetap bisa dilihat
+            })
             ->latest()
             ->paginate(10);
 
@@ -64,12 +68,10 @@ class ForumThreadController extends Controller
     {
         $thread = ForumThread::with(['comments.replies', 'user'])->findOrFail($id);
 
-        // THREAD DIHAPUS = 404
         if ($thread->status === 'deleted') {
             abort(404);
         }
 
-        // THREAD DIKUNCI → USER NON-ADMIN
         if ($thread->status === 'locked' && !auth()->user()->isAdmin()) {
             return view('forum.thread.reported');
         }
@@ -108,7 +110,6 @@ class ForumThreadController extends Controller
 
         $thread->update(['status' => 'active']);
 
-        // laporan dianggap tidak valid
         Report::where('thread_id', $id)
             ->update(['status' => 'rejected']);
 

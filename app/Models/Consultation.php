@@ -20,7 +20,7 @@ class Consultation extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function expert()
+    public function konsultan()
     {
         return $this->belongsTo(User::class, 'konsultan_id');
     }

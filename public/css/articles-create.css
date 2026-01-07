@@ -1,0 +1,122 @@
+/* ===============================
+   ARTICLES - CREATE PAGE
+   =============================== */
+
+.form-container {
+    max-width: 720px;
+    margin: 30px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.form-container h3 {
+    font-size: 24px;
+    color: #4f46e5;
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+/* ===== Form Group ===== */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #374151;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: 0.25s;
+    background-color: #ffffff;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* Focus */
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    outline: none;
+}
+
+/* ===== Grid Status + Featured ===== */
+.grid-2 {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.form-check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.form-check input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.form-check label {
+    margin: 0;
+    font-weight: 500;
+    color: #374151;
+}
+
+/* ===== Submit Button ===== */
+.btn-submit {
+    background: #6366f1;
+    color: #ffffff;
+    padding: 14px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.25s;
+    margin-top: 10px;
+}
+
+.btn-submit:hover {
+    background: #4f46e5;
+    transform: translateY(-1px);
+}
+
+/* ===== File Input ===== */
+input[type="file"] {
+    padding: 8px;
+    font-size: 14px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .grid-2 {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .form-container {
+        padding: 20px;
+    }
+}

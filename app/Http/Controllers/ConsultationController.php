@@ -11,9 +11,22 @@ class ConsultationController extends Controller
 {
     public function index()
     {
-        $data = Consultation::where('user_id', auth()->id())
-            ->latest()
-            ->paginate(10);
+        $user = auth()->user();
+
+        if ($user->role === 'admin') {
+            $data = Consultation::latest()->paginate(10);
+
+        } elseif ($user->role === 'konsultan') {
+            $data = Consultation::whereNull('konsultan_id') // bisa diambil
+                ->orWhere('konsultan_id', $user->id)  // sudah diambil sendiri
+                ->latest()
+                ->paginate(10);
+
+        } else { // user
+            $data = Consultation::where('user_id', $user->id)
+                ->latest()
+                ->paginate(10);
+        }
 
         return view('consultations.index', compact('data'));
     }
@@ -29,15 +42,13 @@ class ConsultationController extends Controller
             'question' => 'required|string',
         ]);
 
-        // 1️⃣ Simpan konsultasi
         $consultation = Consultation::create([
             'user_id' => auth()->id(),
             'question' => $request->question,
             'status' => 'pending',
         ]);
 
-        // 2️⃣ Ambil konsultan
-        $konsultan = User::where('role', 'konsultan')->first();
+        $konsultan = User::where('role', 'konsultan')->inRandomOrder()->first();
 
         if ($konsultan) {
             // 3️⃣ Auto buat chat

@@ -11,6 +11,10 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             UserSeeder::class,
+            ForumThreadSeeder::class,
+            ForumCommentSeeder::class,
+            ReportSeeder::class,
+            ArticleSeeder::class,
             ChatifySeeder::class,
         ]);
     }

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-    <link rel="stylesheet" href="{{ asset('css/articles-form.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/articles-create.css') }}">
 
 @section('content')
     <div class="form-container">

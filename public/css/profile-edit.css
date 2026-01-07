@@ -1,0 +1,97 @@
+.profile-edit-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.profile-edit-container h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-top: 5px;
+}
+
+#avatar {
+    padding: 5px;
+}
+
+button[type="submit"],
+.btn-cancel {
+    width: 48%;
+    padding: 14px;
+    border-radius: 5px;
+    font-size: 16px;
+    transition:
+        background-color 0.3s ease,
+        transform 0.2s ease;
+    margin-top: 60px; /* Memberikan spasi atas antara form dan tombol */
+}
+
+button[type="submit"] {
+    background-color: #0f3460;
+    color: white;
+    border: none;
+    float: left;
+    margin-right: 4%; /* Memberikan sedikit ruang di antara tombol */
+}
+
+button[type="submit"]:hover {
+    background-color: #162447;
+    transform: translateY(-2px);
+}
+
+button[type="submit"]:active {
+    background-color: #0f3460;
+    transform: translateY(0);
+}
+
+.btn-cancel {
+    background-color: #f0ad4e;
+    color: white;
+    border: none;
+    float: right;
+}
+
+.btn-cancel:hover {
+    background-color: #f0a500;
+    transform: translateY(-2px);
+}
+
+.btn-cancel:active {
+    background-color: #f0ad4e;
+    transform: translateY(0);
+}
+
+body {
+    padding-top: 50px;
+}
+
+button[type="submit"],
+.btn-cancel {
+    margin-top: 50px;
+}
+
+/* Memberikan jarak bawah untuk form dan spasi antara tombol */
+.profile-edit-container form {
+    margin-top: 20px; /* Menambahkan margin bawah form */
+}

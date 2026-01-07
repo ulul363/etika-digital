@@ -1,16 +1,17 @@
 <?php
 
+use App\Events\MyEvent;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ForumThreadController;
-use App\Http\Controllers\ForumCommentController;
-use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ConsultationController;
-use App\Http\Controllers\AdminUserController;
-use App\Http\Controllers\SettingsController;
-use App\Events\MyEvent;
+use App\Http\Controllers\ForumCommentController;
 
 // Auth routes
 Route::get('/login', [AuthController::class, 'loginPage'])->name('login');
@@ -42,6 +43,8 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('articles', ArticleController::class);
     Route::patch('articles/{article}/toggle-status', [ArticleController::class, 'toggleStatus'])->name('articles.toggleStatus');
     Route::patch('articles/{article}/toggle-featured', [ArticleController::class, 'toggleFeatured'])->name('articles.toggleFeatured');
+    Route::get('/consultations/create', [ConsultationController::class, 'create'])->name('consultations.create');
+    Route::post('/consultations', [ConsultationController::class, 'store'])->name('consultations.store');
 
     Route::prefix('forum')->group(function () {
         Route::get('/', [ForumThreadController::class, 'index'])->name('threads.index');
@@ -57,6 +60,10 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/comment/{id}', [ForumCommentController::class, 'destroy'])->name('comments.destroy');
     Route::post('/report/thread/{id}', [ReportController::class, 'reportThreadUser'])->name('report.thread');
     Route::post('/report/comment/{id}', [ReportController::class, 'reportCommentUser'])->name('report.comment');
+
+    Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
+    Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
 
 });
 

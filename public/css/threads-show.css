@@ -185,6 +185,30 @@
     margin-bottom: 8px;
 }
 
+.thread-show .comment-actions {
+    display: flex;
+    gap: 8px; /* jarak antar button */
+    margin-top: 8px; /* jarak dari teks komentar */
+}
+
+.thread-show .comment-actions form {
+    display: inline-block; /* supaya flex bisa bekerja */
+}
+
+.thread-show .comment-actions button {
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.thread-show .comment-actions button:hover {
+    background: #f3f4f6;
+}
+
 .thread-show .name {
     font-size: 13px;
     font-weight: 600;

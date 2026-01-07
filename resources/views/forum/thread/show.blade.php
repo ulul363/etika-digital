@@ -66,14 +66,20 @@
                             <p>{{ $comment->content }}</p>
 
                             @if(auth()->user()->isAdmin())
-                                <form action="{{ route('report.comment', $comment->id) }}" method="POST" class="comment-report-form">
-                                    @csrf
-                                    <button type="submit" title="Laporkan komentar">🚩</button>
-                                </form>
+                                <div class="comment-actions">
+                                    <form action="{{ route('report.comment', $comment->id) }}" method="POST" class="comment-report-form">
+                                        @csrf
+                                        <button type="submit" title="Laporkan komentar">🚩</button>
+                                    </form>
+                                    <form action="{{ route('comments.destroy', $comment->id) }}" method="POST" class="comment-delete-form">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" title="Hapus komentar">🗑️</button>
+                                    </form>
+                                </div>
                             @endif
                         </div>
                     </div>
-
                     <!-- REPLIES -->
                     @foreach($comment->replies as $reply)
                         <div class="chat reply">

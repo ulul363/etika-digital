@@ -1,8 +1,17 @@
-/* ====== User Management Container ====== */
+/* ============================
+   Tabel User - DataTables Responsif
+============================= */
+.table-wrapper {
+    overflow-x: auto; /* Memungkinkan scroll horizontal pada layar kecil */
+}
+
+/* ============================
+   User Management Container
+============================= */
 .user-management-container {
     max-width: 1000px; /* Mengatur lebar maksimal */
-    margin: 30px auto; /* Pusatkan konten */
-    padding: 25px;
+    margin: 40px auto; /* Pusatkan konten */
+    padding: 30px;
     background: white;
     border-radius: 16px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -14,7 +23,7 @@
     text-align: center;
     font-size: 28px;
     font-weight: 600;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
 /* ====== Alert ====== */
@@ -50,11 +59,12 @@
 }
 
 .table .btn {
-    padding: 8px 15px;
-    border-radius: 4px;
-    font-size: 14px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+    padding: 10px 18px; /* Memberikan ruang lebih pada tombol */
+    font-size: 14px; /* Ukuran font yang lebih besar */
+    border-radius: 6px; /* Memberikan sudut melengkung pada tombol */
+    transition:
+        background-color 0.3s ease,
+        transform 0.2s ease; /* Efek transisi */
 }
 
 /* Styling tombol aksi */
@@ -88,26 +98,81 @@
     background-color: #c82333;
 }
 
-/* ====== Responsive ====== */
+/* Status Badge */
+.status-badge {
+    padding: 4px 12px; /* Menambah padding untuk menambah ruang dalam badge */
+    border-radius: 12px; /* Membuat badge lebih bulat */
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-block;
+    text-align: center;
+}
+
+/* Status Aktif */
+.status-active {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+/* Status Locked */
+.status-locked {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Status Deleted */
+.status-deleted {
+    background: #f3f4f6;
+    color: #6b7280;
+}
+
+.flex.justify-between.items-center a {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    transition: 0.2s;
+}
+
+.flex.justify-between.items-center a:hover {
+    background-color: #f0f0f0;
+}
+
+/* ============================
+   RESPONSIVE DESIGN (Mobile)
+============================= */
 @media (max-width: 768px) {
     .user-management-container {
-        margin: 20px 15px;
-        padding: 20px;
+        margin: 20px;
+        padding: 15px;
     }
 
     .table th,
     .table td {
         font-size: 12px;
-        padding: 8px;
+        padding: 10px;
     }
 
     .table .btn-sm {
         font-size: 12px;
-        padding: 5px 10px;
+        padding: 6px 10px;
     }
 
-    /* Responsif untuk tabel - mempermudah scroll pada tabel besar */
     .table-wrapper {
-        overflow-x: auto;
+        overflow-x: auto; /* Menambahkan scroll horizontal untuk tabel besar */
+    }
+
+    /* Menghilangkan underline dari link (a) dalam tabel aksi */
+    .table td a {
+        text-decoration: none !important; /* Menghilangkan underline */
+    }
+
+    /* Menghindari underline saat hover */
+    .table td a:hover {
+        text-decoration: none !important; /* Tidak ada underline saat hover */
+        opacity: 0.8; /* Efek sedikit transparan saat hover */
+    }
+
+    /* Menyesuaikan ukuran ikon */
+    .table td a i {
+        font-size: 18px; /* Ukuran ikon */
     }
 }

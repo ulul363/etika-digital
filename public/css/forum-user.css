@@ -2,7 +2,12 @@
    FORUM CONTAINER
 ============================ */
 .forum-container {
-    padding: 20px;
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     font-family: "Poppins", sans-serif;
     color: #1f2937;
 }
@@ -20,7 +25,7 @@
 }
 
 .forum-header h2 {
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 600;
     margin: 0;
 }
@@ -45,11 +50,12 @@
 }
 
 /* ============================
-   FORUM TABLE (Default Clean)
+   FORUM TABLE
 ============================ */
 .forum-table {
     width: 100%;
     border-collapse: collapse;
+    margin-top: 20px;
     font-size: 14px;
 }
 
@@ -61,67 +67,49 @@
 }
 
 .forum-table th {
-    background: #f3f4f6;
+    background-color: #f4f4f4;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
 }
 
 .forum-table tbody tr:hover {
-    background: #f9fafb;
-}
-
-.forum-table td a {
-    text-decoration: none;
-    color: #2563eb;
-}
-
-.forum-table td a:hover {
-    text-decoration: underline;
+    background-color: #f9f9f9;
 }
 
 /* ============================
-   STATUS BADGE
+   STATUS BADGES
 ============================ */
 .status-badge {
-    padding: 4px 10px;
+    padding: 4px 8px;
     border-radius: 6px;
     font-size: 13px;
     font-weight: 600;
     display: inline-block;
+    text-align: center;
 }
 
 .status-active {
     background: #d1fae5;
     color: #065f46;
 }
-
 .status-locked {
     background: #fee2e2;
     color: #991b1b;
 }
-
 .status-deleted {
     background: #f3f4f6;
     color: #6b7280;
 }
 
 /* ============================
-   ACTION BUTTONS (OPTIONAL)
+   ACTION BUTTONS
 ============================ */
-.table-actions {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-}
-
 .action-btn {
-    width: 32px;
-    height: 32px;
-    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
     border: none;
     cursor: pointer;
-    font-size: 16px;
+    font-size: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -131,7 +119,6 @@
 .action-edit {
     background: #fcd34d;
 }
-
 .action-delete {
     background: #ef4444;
     color: #fff;
@@ -143,68 +130,20 @@
 }
 
 /* ============================
-   FILE ATTACHMENT (OPTIONAL)
+   RESPONSIVE
 ============================ */
-.thread-attachment-section {
-    display: flex;
-    align-items: center;
-}
-
-.thread-attachment {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-}
-
-.thread-file-thumb {
-    width: 48px;
-    height: 48px;
-    object-fit: cover;
-    border-radius: 6px;
-}
-
-.thread-attachment-icon {
-    width: 24px;
-    height: 24px;
-    object-fit: cover;
-}
-
-/* ============================
-   DOWNLOAD / FILE LINK
-============================ */
-.file-link {
-    max-width: 160px;
-    display: inline-block;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    color: #2563eb;
-    font-weight: 500;
-    text-decoration: none;
-}
-
-.file-link:hover {
-    color: #1d4ed8;
-    text-decoration: underline;
-}
-
-/* ============================
-   RESPONSIVE DESIGN (Mobile)
-============================ */
-@media (max-width: 576px) {
+@media (max-width: 768px) {
     .forum-header {
         flex-direction: column;
         align-items: flex-start;
     }
-
     .btn-add-thread {
         width: 100%;
         justify-content: center;
     }
-
     .forum-table th,
     .forum-table td {
-        padding: 8px 10px;
         font-size: 13px;
+        padding: 8px 10px;
     }
 }

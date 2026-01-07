@@ -1,0 +1,64 @@
+/* Profile Container */
+.profile-container {
+    max-width: 800px; /* Membatasi lebar kontainer */
+    margin: 40px auto; /* Memberikan jarak vertikal dari atas dan meletakkan di tengah */
+    padding: 20px; /* Memberikan padding dalam kontainer */
+    background-color: #fff; /* Latar belakang putih */
+    border-radius: 8px; /* Sudut melengkung */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Bayangan kotak agar lebih elegan */
+}
+
+/* Judul halaman */
+.profile-container h3 {
+    text-align: center; /* Menyusun teks di tengah */
+    margin-bottom: 20px; /* Memberikan jarak antara judul dan konten */
+}
+
+/* Avatar Profile */
+.profile-avatar {
+    width: 150px; /* Ukuran gambar */
+    height: 150px; /* Ukuran gambar */
+    border-radius: 50%; /* Membuat gambar menjadi bulat */
+    object-fit: cover; /* Menjaga agar gambar tidak pecah */
+    margin-bottom: 20px; /* Memberikan jarak bawah pada gambar */
+    display: block;
+    margin-left: auto;
+    margin-right: auto; /* Menempatkan gambar di tengah */
+}
+
+/* Info Profil */
+.profile-info {
+    text-align: center; /* Menyusun teks di tengah */
+}
+
+.profile-info p {
+    margin-bottom: 10px; /* Memberikan jarak antar teks info */
+    font-size: 16px; /* Ukuran font */
+}
+
+/* Button Styles (Logout) */
+button[type="submit"],
+.btn-logout {
+    padding: 12px 20px; /* Padding lebih besar untuk tombol */
+    background-color: #0f3460; /* Warna background tombol */
+    color: white; /* Warna teks putih */
+    border: none; /* Menghapus border */
+    border-radius: 5px; /* Sudut tombol lebih halus */
+    cursor: pointer; /* Menambah pointer saat hover */
+    transition: background-color 0.3s; /* Efek transisi */
+}
+
+button[type="submit"]:hover,
+.btn-logout:hover {
+    background-color: #162447; /* Warna tombol saat hover */
+}
+
+button[type="submit"]:active,
+.btn-logout:active {
+    background-color: #0f3460; /* Warna tombol saat diklik */
+}
+
+/* Responsive Adjustment untuk Body */
+body {
+    padding-top: 50px; /* Memberikan ruang di atas halaman */
+}

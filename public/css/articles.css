@@ -1,30 +1,24 @@
-/* ============================ 
-   Container utama untuk daftar artikel
-============================ */
 .article-management-container {
-    max-width: 1000px;
-    margin: 30px auto;
-    padding: 25px;
-    background: white;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #fff;
     border-radius: 16px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-/* ============================ 
-   Header Daftar Artikel
-============================ */
 .page-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
     flex-wrap: wrap;
+    gap: 10px;
 }
 
 .page-header h3 {
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 600;
-    margin: 0;
 }
 
 .btn-add-article {
@@ -35,167 +29,113 @@
     font-weight: 600;
     font-size: 15px;
     text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: 0.2s;
 }
-
 .btn-add-article:hover {
     background: #4338ca;
     transform: translateY(-2px);
 }
 
-/* ============================ 
-   Tabel Daftar Artikel
-============================ */
+.table-wrapper {
+    overflow-x: auto;
+}
+
 .article-table {
     width: 100%;
-    background: #fff;
-    border-radius: 12px;
-    overflow: hidden;
     border-collapse: collapse;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-    font-family: "Poppins", sans-serif;
+    margin-top: 20px;
+}
+
+.article-table th,
+.article-table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
 }
 
 .article-table th {
-    background: #4f46e5;
+    background-color: #000;
     color: #fff;
-    padding: 14px;
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    border-bottom: 1px solid #ddd;
 }
 
-.article-table td {
-    padding: 14px;
-    border-bottom: 1px solid #f1f1f1;
-    vertical-align: middle;
-    font-size: 15px;
+.article-table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
 }
 
 .article-table tbody tr:hover {
-    background: #f5f7ff;
+    background-color: #f1f1f1;
 }
 
-/* ============================ 
-   Kolom Judul Artikel
-============================ */
-.title-column {
-    max-width: 200px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-/* ============================ 
-   Kolom Deskripsi Artikel
-============================ */
-.description-column {
-    position: relative;
-    max-width: 260px;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.description-column::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 80%;
-    height: 20px;
-    background: linear-gradient(to bottom, transparent, #fff);
-}
-
-/* ============================ 
-   Thumbnail Artikel
-============================ */
+/* Thumbnail artikel */
 .article-thumb {
     width: 48px;
     height: 48px;
     object-fit: cover;
     border-radius: 6px;
+    display: block;
+    margin: 0 auto;
 }
 
-/* ============================ 
-   Tombol Aksi (Compact)
-============================ */
+/* Force DataTables agar thumbnail tetap kecil */
+#articles-table.dataTable tbody td img.article-thumb {
+    width: 48px !important;
+    height: 48px !important;
+}
+
 .table-actions {
     display: flex;
     gap: 6px;
     align-items: center;
 }
 
-.action-btn {
-    width: 32px;
-    height: 32px;
+.btn {
+    padding: 6px 12px;
+    font-size: 14px;
     border-radius: 6px;
     border: none;
     cursor: pointer;
-    font-size: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    margin-right: 3px;
     transition: 0.2s;
 }
 
-.action-edit {
-    background: #fcd34d;
-}
-.action-enable {
-    background: #10b981;
+.btn-warning {
+    background-color: #ffc107;
     color: #fff;
 }
-.action-disable {
-    background: #f87171;
+.btn-warning:hover {
+    background-color: #e0a800;
+}
+.btn-info {
+    background-color: #17a2b8;
     color: #fff;
 }
-.action-feature {
-    background: #3b82f6;
+.btn-info:hover {
+    background-color: #138496;
+}
+.btn-danger {
+    background-color: #dc3545;
     color: #fff;
 }
-.action-unfeature {
-    background: #9ca3af;
-    color: #fff;
-}
-.action-delete {
-    background: #ef4444;
-    color: #fff;
+.btn-danger:hover {
+    background-color: #c82333;
 }
 
-.action-btn:hover {
-    opacity: 0.85;
-    transform: scale(1.05);
-}
-
-/* ============================ 
-   Status Badge
-============================ */
-.badge {
-    padding: 4px 10px;
-    border-radius: 6px;
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 12px;
     font-size: 13px;
     font-weight: 600;
-    display: inline-block;
 }
 
-.badge-active {
+.status-active {
     background: #d1fae5;
     color: #065f46;
 }
-.badge-inactive {
+.status-locked {
     background: #fee2e2;
     color: #991b1b;
 }
 
-/* ============================ 
-   Responsive Design
-============================ */
+/* Responsive */
 @media (max-width: 768px) {
     .page-header {
         flex-direction: column;
@@ -205,5 +145,22 @@
     .btn-add-article {
         width: 100%;
         justify-content: center;
+    }
+    .article-table th,
+    .article-table td {
+        font-size: 12px;
+        padding: 8px;
+    }
+    .table-actions .btn {
+        font-size: 14px;
+        width: 30px;
+        height: 30px;
+    }
+
+    .description-column {
+        max-width: 250px; 
+        white-space: nowrap; 
+        overflow: hidden; 
+        text-overflow: ellipsis; 
     }
 }
